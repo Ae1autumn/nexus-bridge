@@ -1,0 +1,14 @@
+# 示例 systemd 单元：清理超过 3 天未活跃的旧 OpenCode 会话。
+# 使用前替换实际路径与 EnvironmentFile（需要其中的 OPENCODE_* 变量）。
+# 由 nexus-bridge-purge.timer 每 6 小时唤醒一次；脚本内部按 3 天间隔判断。
+
+[Unit]
+Description=nexus-bridge: purge OpenCode sessions inactive for >3 days
+After=network-online.target opencode.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/nexus-bridge
+EnvironmentFile=/path/to/nexus-bridge/.env
+ExecStart=/path/to/venv/bin/python /path/to/nexus-bridge/purge_sessions.py

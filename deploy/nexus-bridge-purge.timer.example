@@ -1,0 +1,12 @@
+# 示例 systemd timer：每 6 小时唤醒一次 nexus-bridge-purge.service。
+# 安装时去掉 .example 后缀并放到系统 unit 目录，然后 daemon-reload。
+
+[Unit]
+Description=Wake nexus-bridge session purge every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

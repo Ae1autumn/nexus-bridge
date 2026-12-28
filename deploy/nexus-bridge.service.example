@@ -1,0 +1,19 @@
+# 示例 systemd 单元：常驻 Telegram <-> OpenCode 桥接进程。
+# 使用前把 /path/to/nexus-bridge 与 /path/to/venv 换成实际路径，
+# 并把 EnvironmentFile 指向填写好的环境变量文件（参考 .env.example）。
+
+[Unit]
+Description=Telegram <-> OpenCode bridge
+After=network-online.target opencode.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/nexus-bridge
+EnvironmentFile=/path/to/nexus-bridge/.env
+ExecStart=/path/to/venv/bin/python /path/to/nexus-bridge/main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+
+# Telegram sessions / credentials
+*.session
+*.session-journal
+*.session*
+
+# Runtime state and logs
+logs/
+state/
+summaries/
+models/
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
